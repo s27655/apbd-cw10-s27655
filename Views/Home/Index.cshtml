@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Strona główna";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-5">Panel Użytkownika</h1>
+    <p class="lead">Aplikacja do zarządzania kontem i prywatnymi notatkami.</p>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary btn-lg me-2">Mój Panel</a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-controller="Admin" asp-action="Index" class="btn btn-warning btn-lg">Panel Admina</a>
+        }
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg me-2">Zaloguj się</a>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-primary btn-lg">Zarejestruj się</a>
+    }
+</div>

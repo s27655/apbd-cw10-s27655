@@ -1,0 +1,61 @@
+@model IEnumerable<apbd_cw10_s27655.Models.UserNote>
+@using apbd_cw10_s27655.ViewModels
+@{
+    ViewData["Title"] = "Mój Panel";
+    var addNoteModel = ViewBag.AddNoteModel as AddNoteViewModel ?? new AddNoteViewModel();
+}
+
+<h2 class="mb-4">Mój Panel</h2>
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card mb-4">
+            <div class="card-header">Dodaj notatkę</div>
+            <div class="card-body">
+                <form asp-controller="Dashboard" asp-action="AddNote" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+
+                    <div class="mb-2">
+                        <label asp-for="@addNoteModel.Title" class="form-label">Tytuł</label>
+                        <input asp-for="@addNoteModel.Title" name="Title" class="form-control" />
+                        <span asp-validation-for="@addNoteModel.Title" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-2">
+                        <label asp-for="@addNoteModel.Content" class="form-label">Treść</label>
+                        <textarea asp-for="@addNoteModel.Content" name="Content" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="@addNoteModel.Content" class="text-danger small"></span>
+                    </div>
+                    <button type="submit" class="btn btn-success">Dodaj</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <h5>Moje notatki</h5>
+        @if (!Model.Any())
+        {
+            <p class="text-muted">Nie masz jeszcze żadnych notatek.</p>
+        }
+        else
+        {
+            <div class="list-group">
+                @foreach (var note in Model)
+                {
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <strong>@note.Title</strong>
+                            <small class="text-muted">@note.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</small>
+                        </div>
+                        <p class="mb-0 mt-1">@note.Content</p>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,42 @@
+@model IEnumerable<apbd_cw10_s27655.ViewModels.AdminUserViewModel>
+@{
+    ViewData["Title"] = "Panel Admina";
+}
+
+<h2 class="mb-4">Panel Administratora</h2>
+
+<div class="alert alert-warning">
+    Dostęp tylko dla roli <strong>Admin</strong>.
+</div>
+
+<h5>Zarejestrowani użytkownicy</h5>
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Email</th>
+            <th>Rola</th>
+            <th>Rejestracja</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.Id</td>
+                <td>@u.Email</td>
+                <td>
+                    @if (u.Role == "Admin")
+                    {
+                        <span class="badge bg-danger">@u.Role</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">@u.Role</span>
+                    }
+                </td>
+                <td>@u.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+            </tr>
+        }
+    </tbody>
+</table>
